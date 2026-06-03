@@ -1,0 +1,2295 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=1280, initial-scale=1" />
+<title>aiRA · Stage NASCAR Loyalty — Promotions (Editable)</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400..500,0..1,-50..200" rel="stylesheet" />
+
+<style>
+  /* ============================================================
+     Capillary Design System — Tokens
+     ============================================================ */
+  :root {
+    --neutral-1: #FFFFFF; --neutral-2: #F4F5F7; --neutral-3: #EBECF0;
+    --neutral-4: #DFE2E7; --neutral-5: #B3BAC5; --neutral-6: #97A0AF;
+    --neutral-7: #7A869A; --neutral-9: #42526E; --neutral-11: #091E42;
+
+    --green-1: #DBEFDA; --green-2: #C3E5C2; --green-7: #42B040;
+    --green-8: #2EA52B; --green-9: #1B4C20;
+
+    --blue-1: #E7F0FE; --blue-2: #D4E1FC; --blue-7: #2466EA; --blue-9: #0D3898;
+    --yellow-1: #FFF4D6; --yellow-5: #BC6803;
+    --orange-1: #FEF2E0; --orange-7: #F87D23;
+    --red-1: #FFD7D7; --red-7: #C91E27;
+
+    --violet-1: #EDE9FE; --violet-3: #C4B5FD; --violet-7: #7C3AED;
+
+    --bg-sf-primary: var(--neutral-1);
+    --bg-sf-secondary: var(--neutral-2);
+    --bg-sf-secondary-hover: var(--neutral-3);
+    --bg-sf-tertiary: var(--neutral-3);
+
+    --bg-bt-primary: var(--green-7);
+    --bg-bt-primary-hover: #1F9A1D;
+    --bg-bt-secondary: var(--neutral-3);
+    --bg-bt-secondary-hover: var(--neutral-4);
+
+    --char-primary: var(--neutral-11);
+    --char-secondary: var(--neutral-7);
+    --char-tertiary: var(--neutral-9);
+    --char-disabled: var(--neutral-5);
+    --char-blue: var(--blue-7);
+
+    --border-primary: var(--neutral-3);
+    --border-strong: var(--neutral-4);
+    --border-focus: var(--green-7);
+
+    --r-small: 4px;
+    --r-medium: 8px;
+    --r-round: 120px;
+  }
+
+  /* ============================================================ */
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; height: 100%;
+    font-family: 'Roboto', system-ui, -apple-system, sans-serif;
+    background: var(--bg-sf-primary);
+    color: var(--char-primary);
+    -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+    font-size: 14px; line-height: 20px; font-weight: 400;
+    letter-spacing: 0;
+  }
+  button { font: inherit; cursor: pointer; letter-spacing: 0; }
+  input, textarea, select { font: inherit; letter-spacing: 0; color: inherit; }
+
+  .material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+    line-height: 1; vertical-align: middle;
+  }
+  .mono { font-family: 'Roboto Mono', monospace; }
+
+  /* ============================================================
+     App layout — horizontal top bar + chat/canvas body
+     ============================================================ */
+  .app {
+    display: grid;
+    grid-template-rows: 56px 1fr;
+    height: 100vh; width: 100vw;
+    overflow: hidden;
+  }
+
+  /* ===== Top bar ===== */
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    border-bottom: 1px solid var(--border-primary);
+    background: var(--bg-sf-primary);
+  }
+  .topbar-left { display: flex; align-items: center; gap: 12px; }
+  .topbar-launcher {
+    background: transparent; border: 0;
+    width: 36px; height: 36px;
+    border-radius: var(--r-small);
+    color: var(--char-secondary);
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .topbar-launcher:hover { background: var(--bg-sf-secondary); color: var(--char-primary); }
+  .topbar-launcher .material-symbols-outlined { font-size: 22px; }
+  .topbar-brand { font-size: 18px; font-weight: 500; color: var(--char-primary); letter-spacing: -0.01em; }
+
+  .program-selector {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 6px 10px 6px 6px;
+    border-radius: var(--r-round);
+    background: var(--bg-sf-secondary);
+    border: 1px solid var(--border-primary);
+    cursor: pointer;
+    min-width: 240px;
+  }
+  .program-selector:hover { background: var(--bg-sf-secondary-hover); }
+  .program-badge {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--char-primary);
+    color: white;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 500;
+  }
+  .program-name {
+    flex: 1; min-width: 0;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    font-size: 14px; font-weight: 500; color: var(--char-primary);
+  }
+  .program-selector .material-symbols-outlined { font-size: 18px; color: var(--char-secondary); }
+
+  .topbar-right { display: flex; align-items: center; gap: 8px; justify-content: flex-end; }
+  .btn-new-chat {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--bg-bt-primary); color: white;
+    border: 0; border-radius: var(--r-small);
+    padding: 9px 16px;
+    height: 36px;
+    font-size: 14px; font-weight: 500;
+  }
+  .btn-new-chat:hover { background: var(--bg-bt-primary-hover); }
+  .btn-new-chat .material-symbols-outlined { font-size: 18px; }
+  .topbar-iconbtn {
+    width: 36px; height: 36px; border-radius: var(--r-small);
+    background: transparent; border: 0;
+    color: var(--char-secondary);
+    display: inline-flex; align-items: center; justify-content: center;
+    position: relative;
+  }
+  .topbar-iconbtn:hover { background: var(--bg-sf-secondary); color: var(--char-primary); }
+  .topbar-iconbtn.is-active { color: var(--char-blue); }
+  .topbar-iconbtn.is-active::after {
+    content: ""; position: absolute;
+    inset: auto 0 -1px 0;
+    height: 2px; background: var(--char-blue);
+    border-radius: 1px;
+  }
+  .topbar-iconbtn .material-symbols-outlined { font-size: 20px; }
+  .topbar-iconbtn.is-active .material-symbols-outlined { font-variation-settings: 'FILL' 1, 'wght' 400; }
+  .topbar-avatar {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: var(--neutral-3);
+    color: var(--char-secondary);
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .topbar-avatar .material-symbols-outlined { font-size: 22px; }
+
+  /* ===== Body grid ===== */
+  .body {
+    display: grid;
+    grid-template-columns: 480px 1fr;
+    height: 100%;
+    overflow: hidden;
+  }
+
+  /* ============================================================
+     Chat column
+     ============================================================ */
+  .chat {
+    background: var(--bg-sf-primary);
+    border-right: 1px solid var(--border-primary);
+    display: flex; flex-direction: column;
+    height: 100%; overflow: hidden;
+    position: relative;
+  }
+  .chat-collapse {
+    position: absolute;
+    top: 12px; right: -14px;
+    width: 28px; height: 28px;
+    background: var(--bg-sf-primary);
+    border: 1px solid var(--border-primary);
+    border-radius: 50%;
+    color: var(--char-secondary);
+    display: inline-flex; align-items: center; justify-content: center;
+    z-index: 5;
+    cursor: pointer;
+  }
+  .chat-collapse:hover { background: var(--bg-sf-secondary); }
+  .chat-collapse .material-symbols-outlined { font-size: 18px; }
+
+  .chat-body {
+    flex: 1; overflow-y: auto;
+    padding: 20px 24px 12px;
+    display: flex; flex-direction: column; gap: 14px;
+  }
+  .msg-user {
+    align-self: flex-end;
+    background: var(--neutral-3);
+    color: var(--char-primary);
+    border-radius: var(--r-medium);
+    padding: 10px 14px;
+    max-width: 80%;
+    font-size: 14px; line-height: 20px;
+    font-weight: 400;
+  }
+  .msg-aira-block {
+    font-size: 14px; line-height: 22px;
+    color: var(--char-primary);
+  }
+  .msg-aira-block p { margin: 0 0 12px; }
+  .msg-aira-block p:last-child { margin-bottom: 0; }
+  .msg-aira-block strong { font-weight: 500; }
+  .msg-aira-block ul { margin: 0 0 12px; padding-left: 22px; }
+  .msg-aira-block li { margin-bottom: 4px; }
+
+  .research-toggle {
+    display: inline-flex; align-items: center; gap: 6px;
+    color: var(--char-primary);
+    font-weight: 500;
+    background: transparent; border: 0;
+    padding: 0; margin: 0;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  .research-toggle .material-symbols-outlined {
+    font-size: 18px; color: var(--char-secondary);
+    transition: transform 0.15s;
+  }
+  .research-toggle.is-open .material-symbols-outlined { transform: rotate(90deg); }
+
+  .chat-bold-tag {
+    font-weight: 500;
+    color: var(--char-primary);
+  }
+  .chat-bold-tag code {
+    background: var(--bg-sf-secondary);
+    border-radius: var(--r-small);
+    padding: 1px 6px;
+    font-family: 'Roboto Mono', monospace;
+    font-size: 12.5px;
+  }
+
+  .promo-preview-card {
+    border: 1.5px solid var(--violet-3);
+    background: var(--bg-sf-primary);
+    border-radius: var(--r-medium);
+    padding: 12px 16px;
+    margin: 4px 0 4px;
+  }
+  .promo-preview-name { font-size: 14px; font-weight: 500; color: var(--char-primary); }
+  .promo-preview-version { font-size: 12px; color: var(--char-secondary); margin-top: 2px; }
+
+  .notes-block {
+    background: var(--bg-sf-secondary);
+    border-radius: var(--r-medium);
+    padding: 14px 16px;
+    margin-top: 4px;
+  }
+  .notes-title {
+    font-size: 14px; font-weight: 500;
+    color: var(--char-primary);
+    margin-bottom: 8px;
+  }
+  .notes-list { list-style: disc; margin: 0; padding-left: 20px; }
+  .notes-list li { font-size: 13px; line-height: 20px; color: var(--char-primary); margin-bottom: 6px; }
+  .notes-list li:last-child { margin-bottom: 0; }
+  .notes-list code {
+    background: var(--bg-sf-primary);
+    border: 1px solid var(--border-primary);
+    border-radius: var(--r-small);
+    padding: 1px 5px;
+    font-family: 'Roboto Mono', monospace;
+    font-size: 12.5px;
+    color: var(--char-primary);
+  }
+
+  .chat-input-wrap {
+    padding: 12px 20px 18px;
+    border-top: 1px solid var(--border-primary);
+    flex-shrink: 0;
+    background: var(--bg-sf-primary);
+  }
+  .chat-input-row {
+    display: flex; align-items: center;
+    background: var(--bg-sf-primary);
+    border: 1px solid var(--border-primary);
+    border-radius: var(--r-round);
+    padding: 4px 4px 4px 4px;
+    gap: 6px;
+  }
+  .chat-input-row:focus-within { border-color: var(--border-strong); box-shadow: 0 0 0 3px rgba(0,0,0,0.04); }
+  .chat-plus {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    background: var(--bg-sf-secondary);
+    color: var(--char-secondary);
+    border: 0;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .chat-plus:hover { background: var(--bg-sf-secondary-hover); color: var(--char-primary); }
+  .chat-plus .material-symbols-outlined { font-size: 18px; }
+  .chat-input {
+    flex: 1; background: transparent; border: 0; outline: none;
+    padding: 8px 4px;
+    font-size: 14px; color: var(--char-primary);
+  }
+  .chat-input::placeholder { color: var(--char-secondary); }
+  .chat-icon-action {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--char-secondary);
+    border: 0;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .chat-icon-action:hover { background: var(--bg-sf-secondary); color: var(--char-primary); }
+  .chat-icon-action .material-symbols-outlined { font-size: 20px; }
+  .chat-send {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    background: var(--char-primary);
+    color: white;
+    border: 0;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .chat-send:hover { background: var(--char-tertiary); }
+  .chat-send .material-symbols-outlined { font-size: 18px; }
+
+  /* ============================================================
+     Buttons (Capillary spec)
+     ============================================================ */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+    border-radius: var(--r-small);
+    font-size: 14px; line-height: 20px; font-weight: 500;
+    padding: 10px 24px;
+    border: 0;
+    height: 40px;
+    transition: background 0.15s, border-color 0.15s, color 0.15s;
+  }
+  .btn .material-symbols-outlined { font-size: 20px; }
+  .btn-primary { background: var(--bg-bt-primary); color: #fff; }
+  .btn-primary:hover { background: var(--bg-bt-primary-hover); }
+  .btn-secondary { background: var(--bg-bt-secondary); color: var(--char-primary); }
+  .btn-secondary:hover { background: var(--bg-bt-secondary-hover); }
+  .btn-tertiary { background: transparent; color: var(--char-primary); }
+  .btn-tertiary:hover { background: var(--neutral-2); }
+  .btn-medium { height: 32px; padding: 6px 16px; font-size: 14px; }
+
+  /* ============================================================
+     Canvas
+     ============================================================ */
+  .canvas-col {
+    background: var(--bg-sf-secondary);
+    overflow: hidden;
+    display: flex; flex-direction: column;
+    position: relative;
+  }
+  .canvas-toolbar {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 12px 20px;
+    background: var(--bg-sf-primary);
+    border-bottom: 1px solid var(--border-primary);
+    flex-shrink: 0;
+    z-index: 2;
+  }
+  .toolbar-left { display: flex; gap: 12px; align-items: center; }
+  .search-box {
+    background: var(--bg-sf-secondary);
+    border: 1px solid var(--border-primary);
+    border-radius: var(--r-small);
+    padding: 7px 12px 7px 36px;
+    width: 320px;
+    height: 40px;
+    font-size: 14px;
+    color: var(--char-primary);
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='%237A869A'><path d='M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14z'/></svg>");
+    background-repeat: no-repeat;
+    background-position: 10px center;
+    outline: none;
+  }
+  .search-box:focus { border-color: var(--border-focus); background-color: var(--bg-sf-primary); }
+  .toolbar-right { display: flex; align-items: center; gap: 6px; }
+  .icon-btn {
+    width: 36px; height: 36px;
+    border-radius: var(--r-small);
+    background: transparent; border: 0;
+    color: var(--char-secondary);
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .icon-btn:hover { background: var(--bg-sf-secondary); color: var(--char-primary); }
+  .icon-btn .material-symbols-outlined { font-size: 20px; }
+
+  /* Canvas scroll area with dotted background */
+  .canvas-scroll {
+    flex: 1; overflow-y: auto;
+    padding: 24px;
+    background-color: var(--bg-sf-secondary);
+    background-image: radial-gradient(circle, var(--neutral-4) 1px, transparent 1px);
+    background-size: 16px 16px;
+    background-position: 0 0;
+  }
+  .canvas-inner { max-width: 900px; margin: 0 auto; }
+
+  .promotions-header {
+    display: flex; align-items: baseline; justify-content: space-between;
+    margin-bottom: 16px;
+  }
+  .promotions-title { font-size: 20px; line-height: 28px; font-weight: 500; color: var(--char-primary); }
+  .promotions-count { font-size: 12px; color: var(--char-secondary); }
+
+  /* ============================================================
+     Drafting card
+     ============================================================ */
+  .draft-card {
+    background: var(--bg-sf-primary);
+    border: 1.5px solid var(--green-7);
+    border-radius: var(--r-small);
+    margin-bottom: 18px;
+    box-shadow: 0 0 0 4px rgba(66,176,64,0.08);
+    overflow: hidden;
+  }
+
+  .draft-head {
+    display: flex; align-items: flex-start; justify-content: space-between;
+    padding: 20px 24px 16px;
+    gap: 16px;
+  }
+  .draft-head-left { display: flex; gap: 8px; align-items: flex-start; flex: 1; min-width: 0; }
+  .draft-back {
+    background: transparent; border: 0;
+    width: 28px; height: 28px;
+    border-radius: var(--r-small);
+    color: var(--char-secondary);
+    display: inline-flex; align-items: center; justify-content: center;
+    margin-top: 2px;
+    flex-shrink: 0;
+  }
+  .draft-back:hover { background: var(--bg-sf-secondary); }
+  .draft-back .material-symbols-outlined { font-size: 20px; }
+  .draft-title-row { flex: 1; min-width: 0; }
+  .draft-name {
+    font-size: 20px; line-height: 28px; font-weight: 500;
+    color: var(--char-primary);
+    margin: 0;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .tag-draft {
+    background: var(--neutral-3);
+    color: var(--neutral-9);
+    border-radius: var(--r-small);
+    padding: 2px 8px;
+    font-size: 12px; line-height: 16px;
+    font-weight: 400;
+  }
+  .draft-meta {
+    font-size: 12px; line-height: 16px;
+    color: var(--char-secondary);
+    margin-top: 4px;
+    display: flex; flex-wrap: nowrap; gap: 4px 10px;
+    align-items: center;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .draft-meta > span { overflow: hidden; text-overflow: ellipsis; }
+  .draft-meta-key { color: var(--char-secondary); margin-right: 4px; }
+  .draft-meta-val { color: var(--char-primary); }
+  .draft-meta-sep { color: var(--neutral-5); }
+  .draft-edit {
+    background: transparent; border: 0;
+    display: inline-flex; align-items: center; gap: 4px;
+    color: var(--char-blue);
+    font-size: 12px; line-height: 16px; font-weight: 500;
+    padding: 2px 4px;
+    border-radius: var(--r-small);
+  }
+  .draft-edit:hover { background: rgba(36,102,234,0.06); }
+  .draft-edit .material-symbols-outlined { font-size: 14px; }
+
+  .draft-head-actions { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+  .draft-more {
+    background: transparent; border: 0;
+    width: 32px; height: 32px;
+    border-radius: var(--r-small);
+    color: var(--char-secondary);
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .draft-more:hover { background: var(--bg-sf-secondary); }
+  .draft-more .material-symbols-outlined { font-size: 20px; }
+
+  /* Form fields */
+  .form-zone { padding: 4px 24px 8px; }
+  .form-zone.is-collapsed { display: none; }
+  .field-block { margin-bottom: 20px; }
+  .field-block:last-child { margin-bottom: 0; }
+  .field-label { display: block; font-size: 14px; line-height: 20px; font-weight: 500; color: var(--char-primary); margin-bottom: 2px; }
+  .field-label .optional { font-weight: 400; color: var(--char-secondary); margin-left: 4px; }
+  .field-helper { font-size: 12px; line-height: 16px; color: var(--char-secondary); margin-bottom: 8px; }
+  .input-wrap { position: relative; }
+  .field-input, .field-textarea, .field-select {
+    width: 100%;
+    background: var(--bg-sf-primary);
+    border: 1px solid var(--border-primary);
+    border-radius: var(--r-small);
+    padding: 10px 12px;
+    font-size: 14px; line-height: 20px; font-weight: 400;
+    color: var(--char-primary);
+    outline: none;
+    transition: border-color 0.15s, box-shadow 0.15s;
+    height: 40px;
+  }
+  .field-textarea { height: auto; min-height: 96px; resize: vertical; }
+  .field-input::placeholder, .field-textarea::placeholder { color: var(--char-secondary); }
+  .field-input:focus, .field-textarea:focus, .field-select:focus {
+    border-color: var(--border-focus);
+    box-shadow: 0 0 0 3px rgba(66,176,64,0.12);
+  }
+  .field-select {
+    appearance: none; padding-right: 36px;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='%237A869A'><path d='M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6z'/></svg>");
+    background-repeat: no-repeat; background-position: right 10px center; cursor: pointer;
+  }
+  .char-counter { position: absolute; right: 12px; bottom: 8px; font-size: 10px; line-height: 12px; color: var(--char-secondary); pointer-events: none; }
+  .char-counter.in-textarea { bottom: 10px; }
+
+  /* Promotion Type cards */
+  .type-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .type-card {
+    position: relative;
+    background: var(--bg-sf-primary);
+    border: 1px solid var(--border-primary);
+    border-radius: var(--r-small);
+    padding: 14px 16px;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+    display: flex; gap: 12px; align-items: flex-start;
+  }
+  .type-card:hover { border-color: var(--border-strong); }
+  .type-card.selected { border-color: var(--green-7); }
+  .type-icon-wrap {
+    width: 40px; height: 40px;
+    border-radius: var(--r-small);
+    background: var(--bg-sf-secondary);
+    color: var(--char-secondary);
+    display: inline-flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .type-card.selected .type-icon-wrap { background: var(--green-1); color: var(--green-9); }
+  .type-icon-wrap .material-symbols-outlined { font-size: 20px; }
+  .type-name { font-size: 14px; line-height: 20px; font-weight: 500; color: var(--char-primary); margin-bottom: 2px; }
+  .type-card:not(.selected) .type-name { color: var(--char-secondary); }
+  .type-desc { font-size: 12px; line-height: 16px; color: var(--char-secondary); }
+  .type-check {
+    position: absolute; top: -6px; right: -6px;
+    width: 18px; height: 18px; border-radius: 50%;
+    background: var(--green-7); color: white;
+    display: none; align-items: center; justify-content: center;
+  }
+  .type-card.selected .type-check { display: inline-flex; }
+  .type-check .material-symbols-outlined { font-size: 12px; font-variation-settings: 'FILL' 1, 'wght' 700; }
+
+  /* Duration */
+  .duration-wrap {
+    background: var(--bg-sf-primary);
+    border: 1px solid var(--border-primary);
+    border-radius: var(--r-small);
+    padding: 0 12px;
+    display: flex; align-items: center; gap: 12px;
+    height: 40px;
+  }
+  .duration-input {
+    flex: 1; background: transparent; border: 0; outline: none;
+    font-size: 14px; color: var(--char-primary); padding: 0; min-width: 0;
+  }
+  .duration-arrow .material-symbols-outlined, .duration-icon .material-symbols-outlined { font-size: 18px; color: var(--char-secondary); }
+
+  /* Step sections */
+  .step-section { border-top: 1px solid var(--border-primary); }
+  .step-header {
+    padding: 16px 24px;
+    display: flex; align-items: flex-start; gap: 12px;
+    cursor: pointer;
+    background: transparent;
+    border: 0; width: 100%; text-align: left;
+    transition: background 0.15s;
+  }
+  .step-header:hover { background: var(--bg-sf-secondary); }
+  .step-num {
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    background: var(--neutral-3);
+    color: var(--char-secondary);
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 500;
+    flex-shrink: 0;
+  }
+  .step-section.is-open .step-num { background: var(--green-1); color: var(--green-9); }
+  .step-body { flex: 1; min-width: 0; }
+  .step-title { font-size: 16px; line-height: 24px; font-weight: 500; color: var(--char-primary); margin: 0 0 2px; }
+  .step-title .optional { font-weight: 400; color: var(--char-secondary); }
+  .step-subtitle { font-size: 12px; line-height: 16px; color: var(--char-secondary); }
+  .step-section:not(.is-open) .step-helper { display: none; }
+  .step-section.is-open .step-summary { display: none; }
+  .step-summary { font-size: 12px; line-height: 16px; color: var(--char-secondary); margin-top: 2px; }
+  .pill-inline {
+    display: inline-block;
+    background: var(--neutral-3); color: var(--char-primary);
+    border-radius: var(--r-small);
+    padding: 0 6px;
+    font-size: 11px; line-height: 16px; font-weight: 500;
+    margin-left: 2px;
+  }
+  .step-chev-wrap { color: var(--char-secondary); flex-shrink: 0; margin-top: 2px; transition: transform 0.15s; }
+  .step-chev-wrap .material-symbols-outlined { font-size: 20px; }
+  .step-section.is-open .step-chev-wrap { transform: rotate(90deg); }
+
+  .step-content { padding: 0 24px 8px; display: none; }
+  .step-section.is-open .step-content { display: block; }
+
+  .panel { border: 1px solid var(--border-primary); border-radius: var(--r-small); padding: 20px; margin-bottom: 16px; background: var(--bg-sf-primary); }
+  .panel-title { font-size: 14px; line-height: 20px; font-weight: 500; color: var(--char-primary); margin: 0 0 2px; }
+  .panel-helper { font-size: 12px; line-height: 16px; color: var(--char-secondary); margin-bottom: 16px; }
+
+  /* Radios */
+  .radio-list { display: flex; flex-direction: column; gap: 12px; }
+  .radio-list.row { flex-direction: row; gap: 28px; flex-wrap: wrap; }
+  .radio-opt { display: flex; align-items: center; gap: 8px; cursor: pointer; font-size: 14px; color: var(--char-primary); }
+  .radio-dot {
+    width: 18px; height: 18px; border-radius: 50%;
+    border: 1.5px solid var(--neutral-5);
+    background: var(--bg-sf-primary);
+    position: relative; flex-shrink: 0;
+    transition: border-color 0.15s;
+  }
+  .radio-opt.selected .radio-dot { border-color: var(--green-7); }
+  .radio-opt.selected .radio-dot::after { content: ""; position: absolute; inset: 3px; border-radius: 50%; background: var(--green-7); }
+  .radio-opt:hover .radio-dot { border-color: var(--green-7); }
+
+  /* Note */
+  .note { background: var(--yellow-1); border-radius: var(--r-small); padding: 8px 12px; display: flex; align-items: flex-start; gap: 6px; color: var(--char-primary); margin-top: 16px; }
+  .note .material-symbols-outlined { font-size: 16px; color: var(--char-primary); flex-shrink: 0; }
+  .note-text { font-size: 12px; line-height: 16px; color: var(--char-primary); }
+  .note-text .prefix { font-weight: 500; }
+
+  .conditional-block { margin-top: 16px; }
+  .conditional-block.is-hidden { display: none; }
+
+  /* Activity / sub-block */
+  .activity-block { border: 1px solid var(--border-primary); border-radius: var(--r-small); padding: 20px; margin-bottom: 16px; background: var(--bg-sf-primary); }
+  .activity-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+  .activity-head-left { display: flex; align-items: center; gap: 10px; }
+  .activity-icon-wrap {
+    width: 32px; height: 32px; border-radius: 50%;
+    background: var(--bg-sf-secondary);
+    color: var(--char-secondary);
+    display: inline-flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .activity-icon-wrap .material-symbols-outlined { font-size: 18px; }
+  .activity-title { font-size: 14px; line-height: 20px; font-weight: 500; color: var(--char-primary); }
+  .activity-actions { display: flex; gap: 4px; }
+
+  .activity-type-row { background: var(--neutral-2); border-radius: var(--r-small); padding: 16px; margin-bottom: 16px; }
+  .activity-type-label { font-size: 12px; line-height: 16px; color: var(--char-secondary); margin-bottom: 10px; }
+
+  .field-row { display: flex; flex-direction: column; gap: 6px; margin-top: 16px; }
+  .field-row-label { font-size: 12px; line-height: 16px; color: var(--char-secondary); }
+
+  .qualify-row { display: flex; gap: 12px; align-items: center; margin-top: 6px; flex-wrap: wrap; }
+  .qualify-row .field-select { width: 200px; height: 40px; }
+
+  .link-btn {
+    background: transparent; border: 0;
+    color: var(--char-blue);
+    font-size: 12px; line-height: 16px; font-weight: 500;
+    padding: 8px 0;
+    display: inline-flex; align-items: center; gap: 2px;
+    margin-top: 12px;
+  }
+  .link-btn:hover { text-decoration: underline; }
+  .link-btn .material-symbols-outlined { font-size: 16px; }
+
+  /* Communication card */
+  .comm-card {
+    background: var(--bg-sf-secondary);
+    border-radius: var(--r-small);
+    padding: 16px 18px;
+    display: flex; align-items: center; gap: 14px;
+    margin-bottom: 16px;
+  }
+  .comm-illus {
+    width: 48px; height: 48px; border-radius: var(--r-small);
+    background: var(--char-primary);
+    display: inline-flex; align-items: center; justify-content: center;
+    color: #facc15; flex-shrink: 0;
+  }
+  .comm-illus .material-symbols-outlined { font-size: 22px; }
+  .comm-info { flex: 1; }
+  .comm-title { font-weight: 500; font-size: 14px; color: var(--char-primary); }
+  .comm-title .optional { font-weight: 400; color: var(--char-secondary); margin-left: 4px; }
+  .comm-desc { font-size: 12px; line-height: 16px; color: var(--char-secondary); margin-top: 2px; }
+
+  /* Expiry & Limits rows */
+  .limit-row { display: flex; align-items: center; gap: 16px; margin-bottom: 16px; }
+  .limit-row:last-child { margin-bottom: 0; }
+  .limit-label { flex: 1; font-size: 14px; color: var(--char-primary); }
+  .limit-select {
+    width: 240px; height: 40px;
+    background: var(--bg-sf-primary);
+    border: 1px solid var(--border-primary);
+    border-radius: var(--r-small);
+    padding: 0 32px 0 12px;
+    font-size: 14px; color: var(--char-primary);
+    outline: none; appearance: none; cursor: pointer;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='%237A869A'><path d='M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6z'/></svg>");
+    background-repeat: no-repeat; background-position: right 10px center;
+  }
+  .limit-input-with-suffix { position: relative; width: 240px; }
+  .limit-input-with-suffix input {
+    width: 100%; height: 40px;
+    padding: 0 60px 0 12px;
+    background: var(--bg-sf-primary);
+    border: 1px solid var(--border-primary);
+    border-radius: var(--r-small);
+    font-size: 14px; color: var(--char-primary);
+    outline: none;
+  }
+  .limit-input-with-suffix .suffix { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); color: var(--char-secondary); font-size: 12px; pointer-events: none; }
+
+  /* Tracking accordion */
+  .tracking-row {
+    background: var(--bg-sf-primary);
+    border: 1px solid var(--border-primary);
+    border-radius: var(--r-small);
+    padding: 14px 16px;
+    margin-top: 16px;
+    display: flex; align-items: center; justify-content: space-between;
+    cursor: pointer;
+  }
+  .tracking-row:hover { background: var(--bg-sf-secondary); }
+  .tracking-text { flex: 1; }
+  .tracking-title { font-size: 14px; font-weight: 500; color: var(--char-primary); }
+  .tracking-title .optional { font-weight: 400; color: var(--char-secondary); margin-left: 4px; }
+  .tracking-desc { font-size: 12px; line-height: 16px; color: var(--char-secondary); margin-top: 2px; }
+  .tracking-chev .material-symbols-outlined { font-size: 20px; color: var(--char-secondary); transition: transform 0.15s; }
+  .tracking-row.is-open .tracking-chev .material-symbols-outlined { transform: rotate(180deg); }
+  .tracking-content { background: var(--bg-sf-secondary); border-radius: var(--r-small); padding: 16px; margin-top: 8px; }
+  .tracking-content.is-hidden { display: none; }
+  .tracking-map-row { display: grid; grid-template-columns: 120px 1fr 1fr; gap: 16px; align-items: center; margin-bottom: 12px; }
+  .tracking-map-row:last-child { margin-bottom: 0; }
+  .tracking-map-label { font-size: 14px; color: var(--char-primary); }
+
+  /* Opt-in card */
+  .optin-card {
+    background: var(--bg-sf-primary);
+    border: 1px solid var(--border-primary);
+    border-radius: var(--r-small);
+    padding: 16px 20px;
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 16px;
+  }
+  .optin-text { flex: 1; }
+  .optin-title { font-size: 14px; font-weight: 500; color: var(--char-primary); }
+  .optin-desc { font-size: 12px; line-height: 16px; color: var(--char-secondary); margin-top: 2px; }
+  .optin-card.is-disabled { background: var(--neutral-2); }
+  .optin-card.is-disabled .optin-title, .optin-card.is-disabled .optin-desc { color: var(--char-disabled); }
+
+  /* Toggle */
+  .toggle { position: relative; width: 40px; height: 22px; flex-shrink: 0; }
+  .toggle input { opacity: 0; width: 0; height: 0; }
+  .toggle-slider { position: absolute; inset: 0; background: var(--neutral-5); border-radius: var(--r-round); cursor: pointer; transition: background 0.15s; }
+  .toggle-slider::before { content: ""; position: absolute; height: 16px; width: 16px; left: 3px; top: 3px; background: white; border-radius: 50%; transition: transform 0.15s; box-shadow: 0 1px 2px rgba(0,0,0,0.15); }
+  .toggle input:checked + .toggle-slider { background: var(--green-7); }
+  .toggle input:checked + .toggle-slider::before { transform: translateX(18px); }
+  .toggle input:disabled + .toggle-slider { background: var(--neutral-4); cursor: not-allowed; }
+
+  /* Brand actions */
+  .brand-actions-block { margin-top: 4px; }
+  .brand-actions-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+  .brand-actions-icon { width: 32px; height: 32px; border-radius: var(--r-small); background: var(--bg-sf-secondary); color: var(--char-secondary); display: inline-flex; align-items: center; justify-content: center; }
+  .brand-actions-icon .material-symbols-outlined { font-size: 18px; }
+  .brand-actions-title { font-size: 14px; font-weight: 500; color: var(--char-primary); }
+  .brand-action-list { display: flex; flex-direction: column; gap: 8px; }
+  .brand-action-row { background: var(--bg-sf-secondary); border-radius: var(--r-small); padding: 12px 16px; display: flex; align-items: center; gap: 14px; }
+  .brand-action-icon { width: 32px; height: 32px; border-radius: 50%; background: var(--bg-sf-primary); color: var(--char-secondary); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .brand-action-icon .material-symbols-outlined { font-size: 18px; }
+  .brand-action-info { flex: 1; min-width: 0; }
+  .brand-action-name { font-size: 14px; font-weight: 500; color: var(--char-primary); }
+  .brand-action-meta { font-size: 12px; line-height: 16px; color: var(--char-secondary); margin-top: 2px; display: flex; flex-wrap: wrap; gap: 4px 12px; }
+  .brand-action-meta .key { color: var(--char-secondary); margin-right: 3px; }
+  .brand-action-meta .val { color: var(--char-primary); }
+  .brand-action-meta .sep { color: var(--neutral-5); }
+
+  /* Limits inline */
+  .limits-inline { background: var(--neutral-2); border-radius: var(--r-small); padding: 20px; margin-bottom: 16px; }
+  .limits-inline-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .limits-inline-label { font-size: 14px; color: var(--char-primary); }
+  .limits-mini-select { background: var(--bg-sf-primary); border: 1px solid var(--border-primary); border-radius: var(--r-small); padding: 0 32px 0 12px; height: 40px; font-size: 14px; color: var(--char-primary); appearance: none; cursor: pointer; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='%237A869A'><path d='M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6z'/></svg>"); background-repeat: no-repeat; background-position: right 10px center; outline: none; }
+  .limits-mini-select:focus { border-color: var(--border-focus); }
+  .limits-mini-input { width: 80px; height: 40px; background: var(--bg-sf-primary); border: 1px solid var(--border-primary); border-radius: var(--r-small); padding: 0 12px; font-size: 14px; color: var(--char-primary); outline: none; text-align: center; }
+  .limits-mini-input:focus { border-color: var(--border-focus); }
+  .limits-actions-end { margin-left: auto; display: flex; gap: 4px; }
+  .icon-btn-sm { width: 32px; height: 32px; border-radius: var(--r-small); background: transparent; border: 0; color: var(--char-secondary); display: inline-flex; align-items: center; justify-content: center; }
+  .icon-btn-sm:hover { background: var(--bg-sf-secondary); color: var(--char-primary); }
+  .icon-btn-sm .material-symbols-outlined { font-size: 18px; }
+
+  .step-actions { display: flex; gap: 12px; margin-top: 4px; padding-bottom: 20px; }
+  .step-actions.with-trailing { justify-content: space-between; }
+  .step-actions-end { display: flex; gap: 12px; }
+  .basic-actions { padding: 4px 24px 24px; display: flex; gap: 12px; }
+
+  /* Brand action menu */
+  .brand-action-menu { position: absolute; left: 0; top: calc(100% + 4px); background: var(--bg-sf-primary); border: 1px solid var(--border-primary); border-radius: var(--r-small); box-shadow: 0 6px 24px rgba(9,30,66,0.12); padding: 4px; min-width: 220px; z-index: 10; display: flex; flex-direction: column; }
+  .brand-action-menu.is-hidden { display: none; }
+  .brand-menu-item { display: flex; align-items: center; gap: 10px; padding: 8px 12px; background: transparent; border: 0; text-align: left; border-radius: var(--r-small); font-size: 14px; color: var(--char-primary); cursor: pointer; }
+  .brand-menu-item:hover { background: var(--bg-sf-secondary); }
+  .brand-menu-item .material-symbols-outlined { font-size: 18px; color: var(--char-secondary); }
+
+  /* Existing promotion row */
+  .promo-row { background: var(--bg-sf-primary); border: 1px solid var(--border-primary); border-radius: var(--r-small); padding: 14px 18px; margin-bottom: 10px; display: flex; align-items: center; gap: 14px; }
+  .promo-row.checked { border-color: var(--green-7); background: var(--green-1); }
+  .promo-check { width: 20px; height: 20px; border-radius: var(--r-small); background: white; border: 1.5px solid var(--neutral-5); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; cursor: pointer; }
+  .promo-row.checked .promo-check { background: var(--green-7); border-color: var(--green-7); color: white; }
+  .promo-check .material-symbols-outlined { font-size: 14px; font-variation-settings: 'FILL' 1, 'wght' 700; }
+  .promo-info { flex: 1; }
+  .promo-name { font-weight: 500; font-size: 14px; color: var(--char-primary); margin-bottom: 2px; }
+  .promo-meta { font-size: 12px; color: var(--char-secondary); }
+
+  .hide { display: none !important; }
+
+  /* ============================================================
+     Flow switching — Activity vs Broadcast
+     ============================================================ */
+  .draft-card[data-flow="activity"] [data-flow="broadcast"] { display: none !important; }
+  .draft-card[data-flow="broadcast"] [data-flow="activity"] { display: none !important; }
+
+  /* Disabled radio (e.g. broadcast frequency "Once") */
+  .radio-opt.is-disabled { cursor: not-allowed; }
+  .radio-opt.is-disabled .radio-dot { border-color: var(--neutral-4); background: var(--neutral-2); }
+  .radio-opt.is-disabled:hover .radio-dot { border-color: var(--neutral-4); }
+  .radio-opt.is-disabled span { color: var(--char-disabled); }
+  .radio-opt.is-disabled .disabled-tag {
+    color: var(--char-disabled);
+    font-size: 11px;
+    margin-left: 4px;
+  }
+
+  /* "Coming soon" tag inside the brand-action picker menu */
+  .brand-menu-item.is-disabled { cursor: not-allowed; opacity: 0.7; }
+  .brand-menu-item .coming-soon {
+    margin-left: auto;
+    font-size: 11px;
+    color: var(--orange-7);
+    background: var(--orange-1);
+    border-radius: var(--r-small);
+    padding: 1px 6px;
+  }
+
+  /* ============================================================
+     Multi-promotion canvas — grid view, detail view, controls
+     ============================================================ */
+  .canvas-inner {
+    transform-origin: top center;
+    transition: transform 0.18s ease;
+  }
+
+  .promo-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .promo-card {
+    background: var(--bg-sf-primary);
+    border: 1px solid var(--border-primary);
+    border-radius: 14px;
+    padding: 24px 28px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    transition: border-color 0.15s, box-shadow 0.15s, transform 0.1s;
+  }
+  .promo-card:hover {
+    border-color: var(--neutral-5);
+    box-shadow: 0 2px 8px rgba(9,30,66,0.06);
+  }
+  .promo-card:active { transform: translateY(1px); }
+  .promo-card-body {
+    flex: 1;
+    min-width: 0;
+  }
+  .promo-card-name {
+    font-size: 20px;
+    line-height: 28px;
+    font-weight: 500;
+    color: var(--char-primary);
+    margin: 0 0 6px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .promo-card-meta {
+    font-size: 12px;
+    line-height: 16px;
+    color: var(--char-secondary);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 10px;
+    align-items: center;
+  }
+  .promo-card-meta .meta-key { color: var(--char-secondary); margin-right: 4px; }
+  .promo-card-meta .meta-val { color: var(--char-primary); }
+  .promo-card-meta .meta-sep { color: var(--neutral-5); }
+
+  /* Canvas controls (floating bottom-right) */
+  .canvas-controls {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    background: var(--bg-sf-primary);
+    border: 1px solid var(--border-primary);
+    border-radius: var(--r-medium);
+    box-shadow: 0 4px 12px rgba(9,30,66,0.10);
+    display: flex;
+    align-items: center;
+    padding: 4px;
+    gap: 2px;
+    z-index: 10;
+  }
+  .canvas-ctrl {
+    width: 32px; height: 32px;
+    border-radius: var(--r-small);
+    background: transparent;
+    color: var(--char-secondary);
+    border: 0;
+    display: inline-flex; align-items: center; justify-content: center;
+    cursor: pointer;
+  }
+  .canvas-ctrl:hover { background: var(--bg-sf-secondary); color: var(--char-primary); }
+  .canvas-ctrl:disabled { color: var(--char-disabled); cursor: not-allowed; background: transparent; }
+  .canvas-ctrl .material-symbols-outlined { font-size: 18px; }
+  .canvas-zoom-level {
+    font-size: 12px;
+    color: var(--char-secondary);
+    min-width: 42px;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+    padding: 0 4px;
+  }
+  .canvas-ctrl-divider {
+    width: 1px; height: 20px;
+    background: var(--border-primary);
+    margin: 0 4px;
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- ============================================================
+       Top bar
+       ============================================================ -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="topbar-launcher" title="Apps">
+        <span class="material-symbols-outlined">apps</span>
+      </button>
+      <span class="topbar-brand">Ask aiRA</span>
+    </div>
+
+    <div class="topbar-right">
+      <button class="btn-new-chat">
+        <span class="material-symbols-outlined">add</span>
+        New Chat
+      </button>
+      <button class="topbar-iconbtn is-active" title="Chats">
+        <span class="material-symbols-outlined">chat_bubble</span>
+      </button>
+      <button class="topbar-iconbtn" title="Settings">
+        <span class="material-symbols-outlined">settings</span>
+      </button>
+      <div class="topbar-avatar">
+        <span class="material-symbols-outlined">person</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================================================
+       Body
+       ============================================================ -->
+  <div class="body">
+
+    <!-- ===== Chat column ===== -->
+    <section class="chat">
+      <div class="chat-body" id="chat-body">
+
+        <div class="msg-user">create a 500 bonus points promotion</div>
+
+        <div class="msg-aira-block">
+          <p>I'll help you create a 500 bonus points promotion. Let me first check for any relevant context documents and then get the configuration library.</p>
+
+          <p>
+            <button class="research-toggle" id="research-toggle">
+              <span class="material-symbols-outlined">chevron_right</span>
+              Research: Context &amp; Configuration
+            </button>
+          </p>
+
+          <p>No specific context documents with bonus points rules were found. Let me get the configuration library to create the promotion.</p>
+
+          <p class="chat-bold-tag"><strong>[Loading configuration library for <code>['PROMOTION']</code>...]</strong></p>
+
+          <p>Let me get the current date and time.</p>
+
+          <p class="chat-bold-tag"><strong>[Getting current date and time...]</strong></p>
+
+          <p>Here's the 500 bonus points promotion:</p>
+
+          <p>The user wants a simple promotion that awards 500 bonus (fixed) points. I'll create:</p>
+
+          <ul>
+            <li>A fixed allocation strategy of 500 points</li>
+            <li>Points that never expire (no specific expiry mentioned)</li>
+            <li>A simple condition that always passes (transaction occurs)</li>
+            <li>Start date: today (2026-05-22), end date: 1 year from now</li>
+            <li>Promotion inactive by default</li>
+          </ul>
+        </div>
+
+        <div class="promo-preview-card">
+          <div class="promo-preview-name">500 Bonus Points Promotion</div>
+          <div class="promo-preview-version">v1</div>
+        </div>
+
+        <div class="notes-block">
+          <div class="notes-title">Assumptions &amp; Notes</div>
+          <ul class="notes-list">
+            <li><strong>Note:</strong> In the promotion creation flow, <code>'module_type'</code> is always set to <code>'LOYALTY'</code> for both allocation and expiry strategies.</li>
+            <li>Using existing allocation strategy: <code>500_fixed</code>, other matches <code>[]</code></li>
+            <li>Using existing expiry strategy: <code>NEVER_EXPIRY</code>, other matches <code>['NEVER100']</code></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="chat-input-wrap">
+        <div class="chat-input-row">
+          <button class="chat-plus" title="Add">
+            <span class="material-symbols-outlined">add</span>
+          </button>
+          <input class="chat-input" placeholder="What's our mission today?" />
+          <button class="chat-icon-action" title="Dictate">
+            <span class="material-symbols-outlined">mic</span>
+          </button>
+          <button class="chat-send" title="Send">
+            <span class="material-symbols-outlined">arrow_upward</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Canvas column ===== -->
+    <section class="canvas-col">
+      <div class="canvas-toolbar">
+        <div class="toolbar-left">
+          <button class="btn btn-primary">
+            <span class="material-symbols-outlined">add</span>
+            Create
+          </button>
+        </div>
+        <div class="toolbar-right">
+          <button class="icon-btn" title="Download">
+            <span class="material-symbols-outlined">download</span>
+          </button>
+          <button class="icon-btn" title="Duplicate">
+            <span class="material-symbols-outlined">content_copy</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="canvas-scroll">
+        <div class="canvas-inner">
+
+          <div class="promotions-header">
+            <div class="promotions-title">Promotions</div>
+            <div class="promotions-count" id="promotions-count">7 promotions</div>
+          </div>
+
+          <!-- Promotions grid (multi-view) -->
+          <div class="promo-grid" id="promo-grid">
+            <div class="promo-card" data-promo-id="p1" data-promo-name="Default Points Promotion" data-promo-type="activity">
+              <div class="promo-card-body">
+                <h3 class="promo-card-name">Default Points Promotion</h3>
+                <div class="promo-card-meta">
+                  <span><span class="meta-key">Program</span><span class="meta-val">Stage NASCAR LoyaltyDefaultProgram</span></span>
+                  <span class="meta-sep">|</span>
+                  <span><span class="meta-key">Type</span><span class="meta-val">Activity based promotion</span></span>
+                  <span class="meta-sep">|</span>
+                  <span><span class="meta-key">Between</span><span class="meta-val">10 Apr 2026 – 10 Apr 2027</span></span>
+                </div>
+              </div>
+            </div>
+            <div class="promo-card" data-promo-id="p2" data-promo-name="100 Points Promotion" data-promo-type="activity">
+              <div class="promo-card-body">
+                <h3 class="promo-card-name">100 Points Promotion</h3>
+                <div class="promo-card-meta">
+                  <span><span class="meta-key">Program</span><span class="meta-val">Stage NASCAR LoyaltyDefaultProgram</span></span>
+                  <span class="meta-sep">|</span>
+                  <span><span class="meta-key">Type</span><span class="meta-val">Activity based promotion</span></span>
+                  <span class="meta-sep">|</span>
+                  <span><span class="meta-key">Between</span><span class="meta-val">10 Apr 2026 – 10 Apr 2027</span></span>
+                </div>
+              </div>
+            </div>
+            <div class="promo-card" data-promo-id="p3" data-promo-name="Diwali Coupon Promotion" data-promo-type="activity">
+              <div class="promo-card-body">
+                <h3 class="promo-card-name">Diwali Coupon Promotion</h3>
+                <div class="promo-card-meta">
+                  <span><span class="meta-key">Program</span><span class="meta-val">Stage NASCAR LoyaltyDefaultProgram</span></span>
+                  <span class="meta-sep">|</span>
+                  <span><span class="meta-key">Type</span><span class="meta-val">Activity based promotion</span></span>
+                  <span class="meta-sep">|</span>
+                  <span><span class="meta-key">Between</span><span class="meta-val">1 Nov 2026 – 30 Nov 2026</span></span>
+                </div>
+              </div>
+            </div>
+            <div class="promo-card" data-promo-id="p4" data-promo-name="Birthday Bonus" data-promo-type="activity">
+              <div class="promo-card-body">
+                <h3 class="promo-card-name">Birthday Bonus</h3>
+                <div class="promo-card-meta">
+                  <span><span class="meta-key">Program</span><span class="meta-val">Stage NASCAR LoyaltyDefaultProgram</span></span>
+                  <span class="meta-sep">|</span>
+                  <span><span class="meta-key">Type</span><span class="meta-val">Activity based promotion</span></span>
+                  <span class="meta-sep">|</span>
+                  <span><span class="meta-key">Between</span><span class="meta-val">1 Jan 2026 – 31 Dec 2026</span></span>
+                </div>
+              </div>
+            </div>
+            <div class="promo-card" data-promo-id="p5" data-promo-name="Weekend Cashback" data-promo-type="broadcast">
+              <div class="promo-card-body">
+                <h3 class="promo-card-name">Weekend Cashback</h3>
+                <div class="promo-card-meta">
+                  <span><span class="meta-key">Program</span><span class="meta-val">Stage NASCAR LoyaltyDefaultProgram</span></span>
+                  <span class="meta-sep">|</span>
+                  <span><span class="meta-key">Type</span><span class="meta-val">Broadcast promotion</span></span>
+                  <span class="meta-sep">|</span>
+                  <span><span class="meta-key">Between</span><span class="meta-val">1 Jan 2026 – 30 Jun 2026</span></span>
+                </div>
+              </div>
+            </div>
+            <div class="promo-card" data-promo-id="p6" data-promo-name="Referral Reward" data-promo-type="activity">
+              <div class="promo-card-body">
+                <h3 class="promo-card-name">Referral Reward</h3>
+                <div class="promo-card-meta">
+                  <span><span class="meta-key">Program</span><span class="meta-val">Stage NASCAR LoyaltyDefaultProgram</span></span>
+                  <span class="meta-sep">|</span>
+                  <span><span class="meta-key">Type</span><span class="meta-val">Activity based promotion</span></span>
+                  <span class="meta-sep">|</span>
+                  <span><span class="meta-key">Between</span><span class="meta-val">1 Mar 2026 – 1 Mar 2027</span></span>
+                </div>
+              </div>
+            </div>
+            <div class="promo-card" data-promo-id="p7" data-promo-name="New Member Welcome" data-promo-type="activity">
+              <div class="promo-card-body">
+                <h3 class="promo-card-name">New Member Welcome</h3>
+                <div class="promo-card-meta">
+                  <span><span class="meta-key">Program</span><span class="meta-val">Stage NASCAR LoyaltyDefaultProgram</span></span>
+                  <span class="meta-sep">|</span>
+                  <span><span class="meta-key">Type</span><span class="meta-val">Activity based promotion</span></span>
+                  <span class="meta-sep">|</span>
+                  <span><span class="meta-key">Between</span><span class="meta-val">22 May 2026 – 31 Dec 2026</span></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Drafting card (detail view — hidden until a promotion is opened) -->
+          <div class="promo-detail hide" id="promo-detail">
+          <div class="draft-card" id="draft-card" data-flow="activity">
+            <div class="draft-head">
+              <div class="draft-head-left">
+                <button class="draft-back" id="draft-back" title="Back to promotions">
+                  <span class="material-symbols-outlined">arrow_back</span>
+                </button>
+                <div class="draft-title-row">
+                  <h2 class="draft-name">
+                    <span id="draft-name-text">500 Bonus Points Promotion</span>
+                    <span class="tag-draft">Draft</span>
+                  </h2>
+                  <div class="draft-meta">
+                    <span><span class="draft-meta-key">Program</span><span class="draft-meta-val">Stage NASCAR LoyaltyDefaultProgram</span></span>
+                    <span class="draft-meta-sep">|</span>
+                    <span><span class="draft-meta-key">Type</span><span class="draft-meta-val" id="meta-type-val">Activity based promotion</span></span>
+                    <span class="draft-meta-sep">|</span>
+                    <span><span class="draft-meta-key">Between</span><span class="draft-meta-val">22 May 2026 – 22 May 2027</span></span>
+                    <button class="draft-edit" id="edit-basic-info" title="Edit basic info">
+                      Edit
+                      <span class="material-symbols-outlined">edit</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Basic info (Step 0) -->
+            <div class="form-zone" id="basic-info">
+              <div class="field-block">
+                <label class="field-label">Promotion Name</label>
+                <div class="field-helper">Name that best describes the promotion you are setting this up</div>
+                <div class="input-wrap">
+                  <input class="field-input" id="promo-name-input" value="500 Bonus Points Promotion" maxlength="255" />
+                  <span class="char-counter" id="promo-name-counter">26/255</span>
+                </div>
+              </div>
+
+              <div class="field-block">
+                <label class="field-label">Description <span class="optional">(Optional)</span></label>
+                <div class="field-helper">Describe the details of the promotion you are setting up</div>
+                <div class="input-wrap">
+                  <textarea class="field-textarea" id="promo-desc-input" maxlength="1000" placeholder="Description of the promotion">Awards 500 bonus points on every qualifying transaction</textarea>
+                  <span class="char-counter in-textarea" id="promo-desc-counter">54/1000</span>
+                </div>
+              </div>
+
+              <div class="field-block">
+                <label class="field-label">Program</label>
+                <div class="field-helper">Select the program name the promotion is part of</div>
+                <select class="field-select">
+                  <option>Stage NASCAR LoyaltyDefaultProgram</option>
+                  <option>Rewards Program</option>
+                </select>
+              </div>
+
+              <div class="field-block">
+                <label class="field-label">Timezone</label>
+                <div class="field-helper">Select the timezone for this loyalty promotion</div>
+                <select class="field-select">
+                  <option>America/Detroit, EDT (UTC-04:00)</option>
+                  <option>Asia/Kolkata, IST (UTC+05:30)</option>
+                </select>
+              </div>
+
+              <div class="field-block">
+                <label class="field-label">Promotion Type</label>
+                <div class="type-grid">
+                  <div class="type-card selected" data-promotype="activity">
+                    <div class="type-icon-wrap"><span class="material-symbols-outlined">ads_click</span></div>
+                    <div>
+                      <div class="type-name">Activity based promotion</div>
+                      <div class="type-desc">Reward members for completing specific actions, like a purchase or profile update</div>
+                    </div>
+                    <span class="type-check"><span class="material-symbols-outlined">check</span></span>
+                  </div>
+                  <div class="type-card" data-promotype="broadcast">
+                    <div class="type-icon-wrap"><span class="material-symbols-outlined">card_giftcard</span></div>
+                    <div>
+                      <div class="type-name">Broadcast promotion</div>
+                      <div class="type-desc">Reward or incentivize members without activity</div>
+                    </div>
+                    <span class="type-check"><span class="material-symbols-outlined">check</span></span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="field-block">
+                <label class="field-label">Promotion Duration</label>
+                <div class="duration-wrap">
+                  <input class="duration-input" value="22 May 2026 | 02:58" />
+                  <span class="duration-arrow"><span class="material-symbols-outlined">arrow_forward</span></span>
+                  <input class="duration-input" value="22 May 2027 | 23:59" />
+                  <span class="duration-icon"><span class="material-symbols-outlined">calendar_today</span></span>
+                </div>
+              </div>
+
+              <div class="field-block">
+                <label class="field-label">Promotion external identifier</label>
+                <div class="field-helper">Define a unique ID for referencing this promotion externally. A default external ID is always generated</div>
+                <div class="input-wrap">
+                  <input class="field-input" id="promo-ext-input" maxlength="255" placeholder="External identifier" />
+                  <span class="char-counter" id="promo-ext-counter">0/255</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="basic-actions" id="basic-actions">
+              <button class="btn btn-primary" data-next-to="1">Next</button>
+            </div>
+
+            <!-- Step 1: Members -->
+            <div class="step-section is-open" data-step="1" data-flow="activity" id="step-1">
+              <button class="step-header" data-step-toggle="1">
+                <span class="step-num">1</span>
+                <div class="step-body">
+                  <div class="step-title">Members to be enroled for the promotion</div>
+                  <div class="step-subtitle step-helper">Select or create members whom you want to be enroled for the promotion</div>
+                  <div class="step-summary" id="step-1-summary">Enroled members <span class="pill-inline" id="step-1-summary-pill">Specific members</span></div>
+                </div>
+                <span class="step-chev-wrap"><span class="material-symbols-outlined">chevron_right</span></span>
+              </button>
+
+              <div class="step-content">
+                <div class="panel">
+                  <div class="panel-title">Enrolment criteria</div>
+                  <div class="panel-helper">This will ensure only the members performing these activities will be enroled, If not selected members will be enroled automatically</div>
+
+                  <div class="radio-list" data-radio-group="enrol-criteria">
+                    <div class="radio-opt" data-value="loyal"><span class="radio-dot"></span><span>Loyal members</span></div>
+                    <div class="radio-opt" data-value="non-loyal"><span class="radio-dot"></span><span>Non-loyal members</span></div>
+                    <div class="radio-opt" data-value="all"><span class="radio-dot"></span><span>All members (loyal and non-loyal)</span></div>
+                    <div class="radio-opt selected" data-value="specific"><span class="radio-dot"></span><span>Specific members</span></div>
+                  </div>
+
+                  <div class="note is-hidden" id="criteria-note">
+                    <span class="material-symbols-outlined">info</span>
+                    <span class="note-text"><span class="prefix">Note:</span> <span id="criteria-note-msg">Opt-in criteria, milestone, streak and some brand actions are not supported.</span></span>
+                  </div>
+
+                  <div class="conditional-block" id="specific-block">
+                    <select class="field-select" id="specific-subtype" style="max-width:280px; margin-top:16px;">
+                      <option value="activity">Activity-based</option>
+                      <option value="audience">Audience group</option>
+                      <option value="external">External trigger</option>
+                    </select>
+
+                    <div style="border-top: 1px solid var(--border-primary); margin-top: 16px; padding-top: 16px;">
+                      <div class="activity-head">
+                        <div class="activity-head-left">
+                          <div class="activity-icon-wrap"><span class="material-symbols-outlined">person_add</span></div>
+                          <div class="activity-title">Enrolment Activity</div>
+                        </div>
+                        <div class="activity-actions">
+                          <button class="icon-btn-sm" title="Remove"><span class="material-symbols-outlined">delete</span></button>
+                        </div>
+                      </div>
+
+                      <div class="activity-type-row">
+                        <div class="activity-type-label">Select Activity type</div>
+                        <div class="radio-list row" data-radio-group="enrol-activity-type">
+                          <div class="radio-opt selected" data-value="single"><span class="radio-dot"></span><span>Single</span></div>
+                          <div class="radio-opt" data-value="milestone"><span class="radio-dot"></span><span>Milestone-based</span></div>
+                          <div class="radio-opt" data-value="streak"><span class="radio-dot"></span><span>Streak-based</span></div>
+                        </div>
+                      </div>
+
+                      <div class="field-row">
+                        <span class="field-row-label">Whenever a member takes the following actions</span>
+                        <select class="field-select">
+                          <option>Makes a transaction</option>
+                          <option>Completes profile</option>
+                          <option>Adds to wishlist</option>
+                        </select>
+                      </div>
+
+                      <button class="link-btn">Add qualifying condition</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="comm-card conditional-block" id="comm-block">
+                  <div class="comm-illus"><span class="material-symbols-outlined">forum</span></div>
+                  <div class="comm-info">
+                    <div class="comm-title">Enrolment communication<span class="optional">(Optional)</span></div>
+                    <div class="comm-desc">You can send messages, emails to the audience nudging to avail the promotion</div>
+                  </div>
+                  <button class="btn btn-secondary btn-medium">Add</button>
+                </div>
+
+                <div class="panel conditional-block" id="limits-block">
+                  <div class="panel-title">Enrolment Expiry and Limits</div>
+                  <div class="panel-helper">This is the duration within which a member must complete the activity to get the benefits of the promotion</div>
+
+                  <div class="limit-row">
+                    <span class="limit-label">Member enrolment will expire</span>
+                    <select class="limit-select">
+                      <option>along with promotion end</option>
+                      <option>after fixed duration</option>
+                      <option>never</option>
+                    </select>
+                  </div>
+                  <div class="limit-row">
+                    <span class="limit-label">Maximum times a member can be enroled</span>
+                    <div class="limit-input-with-suffix">
+                      <input type="number" value="1" min="1" />
+                      <span class="suffix">time(s)</span>
+                    </div>
+                  </div>
+                  <div class="limit-row">
+                    <span class="limit-label">Maximum times one enrolment can be redeemed</span>
+                    <div class="limit-input-with-suffix">
+                      <input type="number" value="1" min="1" />
+                      <span class="suffix">time(s)</span>
+                    </div>
+                  </div>
+
+                  <div class="tracking-row" id="tracking-toggle">
+                    <div class="tracking-text">
+                      <div class="tracking-title">Enrolment tracking<span class="optional">(Optional)</span></div>
+                      <div class="tracking-desc">Track member activity by mapping extra metadata like notes, reason, event identifier</div>
+                    </div>
+                    <span class="tracking-chev"><span class="material-symbols-outlined">expand_more</span></span>
+                  </div>
+                  <div id="tracking-content" class="tracking-content is-hidden">
+                    <div class="tracking-map-row">
+                      <span class="tracking-map-label">Notes</span>
+                      <select class="field-select"><option>Select mapping type</option><option>Custom field</option><option>Extended field</option></select>
+                      <select class="field-select"><option>Select mapped to</option><option>notes_field</option></select>
+                    </div>
+                    <div class="tracking-map-row">
+                      <span class="tracking-map-label">Reason</span>
+                      <select class="field-select"><option>Select mapping type</option><option>Custom field</option></select>
+                      <select class="field-select"><option>Select mapped to</option><option>reason_code</option></select>
+                    </div>
+                    <div class="tracking-map-row">
+                      <span class="tracking-map-label">Event identifier ID</span>
+                      <select class="field-select"><option>Select mapping type</option><option>Custom field</option></select>
+                      <select class="field-select"><option>Select mapped to</option><option>event_id</option></select>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="optin-card" id="optin-card">
+                  <div class="optin-text">
+                    <div class="optin-title">Opt-in criteria</div>
+                    <div class="optin-desc">This will ensure only the members performing these activities will be enroled</div>
+                  </div>
+                  <label class="toggle">
+                    <input type="checkbox" id="optin-toggle" />
+                    <span class="toggle-slider"></span>
+                  </label>
+                </div>
+
+                <div class="step-actions">
+                  <button class="btn btn-secondary" data-next-to="basic">Back</button>
+                  <button class="btn btn-primary" data-next-to="2">Next</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 2: Activities -->
+            <div class="step-section" data-step="2" data-flow="activity" id="step-2">
+              <button class="step-header" data-step-toggle="2">
+                <span class="step-num">2</span>
+                <div class="step-body">
+                  <div class="step-title">Activities to be rewarded</div>
+                  <div class="step-subtitle step-helper">Define the rules of the promotion as to what activities by the members to be rewarded</div>
+                  <div class="step-summary">Activity 1 <span class="pill-inline">Issue currency (500 Points)</span></div>
+                </div>
+                <span class="step-chev-wrap"><span class="material-symbols-outlined">chevron_right</span></span>
+              </button>
+
+              <div class="step-content">
+                <div class="activity-block">
+                  <div class="activity-head">
+                    <div class="activity-head-left">
+                      <div class="activity-icon-wrap"><span class="material-symbols-outlined">person</span></div>
+                      <div class="activity-title">Activity 1</div>
+                    </div>
+                    <div class="activity-actions">
+                      <button class="icon-btn-sm" title="Duplicate"><span class="material-symbols-outlined">content_copy</span></button>
+                      <button class="icon-btn-sm" title="Delete"><span class="material-symbols-outlined">delete</span></button>
+                    </div>
+                  </div>
+
+                  <div class="activity-type-row">
+                    <div class="activity-type-label">Select Activity type</div>
+                    <div class="radio-list row" data-radio-group="reward-activity-type-1">
+                      <div class="radio-opt selected" data-value="single"><span class="radio-dot"></span><span>Single</span></div>
+                      <div class="radio-opt" data-value="milestone"><span class="radio-dot"></span><span>Milestone-based</span></div>
+                      <div class="radio-opt" data-value="streak"><span class="radio-dot"></span><span>Streak-based</span></div>
+                    </div>
+                  </div>
+
+                  <div class="field-row">
+                    <span class="field-row-label">Whenever a member takes the following actions</span>
+                    <select class="field-select">
+                      <option>Makes a transaction</option>
+                      <option>Completes profile</option>
+                    </select>
+                  </div>
+
+                  <div id="qualify-block" class="conditional-block is-hidden" style="margin-top: 16px;">
+                    <span class="field-row-label">and satisfies the following conditions</span>
+                    <div class="qualify-row">
+                      <select class="field-select"><option>Activity attributes</option></select>
+                      <select class="field-select"><option>Event Source</option></select>
+                      <select class="field-select"><option>Not Equals</option></select>
+                      <select class="field-select"><option>Test</option></select>
+                    </div>
+                    <button class="link-btn">Add more</button>
+                  </div>
+                  <button class="link-btn" id="add-qualify-btn">Add qualifying condition</button>
+
+                  <div class="brand-actions-block" style="border-top: 1px solid var(--border-primary); padding-top: 16px; margin-top: 16px;">
+                    <div class="brand-actions-head">
+                      <div class="brand-actions-icon"><span class="material-symbols-outlined">redeem</span></div>
+                      <div class="brand-actions-title">Perform the below Brand Actions</div>
+                    </div>
+
+                    <div class="brand-action-list">
+                      <div class="brand-action-row">
+                        <div class="brand-action-icon"><span class="material-symbols-outlined">monetization_on</span></div>
+                        <div class="brand-action-info">
+                          <div class="brand-action-name">Issue currency</div>
+                          <div class="brand-action-meta">
+                            <span><span class="key">Name</span><span class="val">Points</span></span>
+                            <span class="sep">·</span>
+                            <span><span class="key">Mode</span><span class="val">Fixed amount</span></span>
+                            <span class="sep">·</span>
+                            <span><span class="key">Number of currency to be issued</span><span class="val">500 Points</span></span>
+                            <span class="sep">·</span>
+                            <span><span class="key">Expiry</span><span class="val">Never expires</span></span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div style="position:relative; display:inline-block;">
+                      <button class="link-btn" id="add-brand-action-btn">
+                        <span class="material-symbols-outlined">add</span>
+                        Add brand action
+                      </button>
+                      <div class="brand-action-menu is-hidden" id="brand-action-menu">
+                        <button class="brand-menu-item"><span class="material-symbols-outlined">monetization_on</span>Issue currency</button>
+                        <button class="brand-menu-item"><span class="material-symbols-outlined">military_tech</span>Issue badge</button>
+                        <button class="brand-menu-item"><span class="material-symbols-outlined">local_offer</span>Issue coupon</button>
+                        <button class="brand-menu-item"><span class="material-symbols-outlined">redeem</span>Issue reward</button>
+                        <button class="brand-menu-item"><span class="material-symbols-outlined">workspace_premium</span>Manage tier</button>
+                        <button class="brand-menu-item"><span class="material-symbols-outlined">sell</span>Tag member</button>
+                        <button class="brand-menu-item"><span class="material-symbols-outlined">flag</span>Update status</button>
+                        <button class="brand-menu-item"><span class="material-symbols-outlined">person_add</span>Enrol / Opt-in</button>
+                        <button class="brand-menu-item"><span class="material-symbols-outlined">forum</span>Send communication</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="step-actions with-trailing">
+                  <div style="display:flex; gap:12px;">
+                    <button class="btn btn-secondary" data-next-to="1">Back</button>
+                    <button class="btn btn-primary" data-next-to="3">Next</button>
+                  </div>
+                  <div class="step-actions-end">
+                    <button class="btn btn-secondary">Add Activity</button>
+                    <button class="btn btn-secondary">Add Group</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 3: Define limits -->
+            <div class="step-section" data-step="3" data-flow="activity" id="step-3">
+              <button class="step-header" data-step-toggle="3">
+                <span class="step-num">3</span>
+                <div class="step-body">
+                  <div class="step-title">Define limits <span class="optional">(Optional)</span></div>
+                  <div class="step-summary">Maximum allowed <span class="pill-inline">Sum of currency issued = 4 points · Lifetime · per member</span></div>
+                </div>
+                <span class="step-chev-wrap"><span class="material-symbols-outlined">chevron_right</span></span>
+              </button>
+
+              <div class="step-content">
+                <div class="limits-inline">
+                  <div class="limits-inline-row">
+                    <span class="limits-inline-label">Maximum allowed</span>
+                    <select class="limits-mini-select">
+                      <option>Sum of currency issued</option>
+                      <option>Count of activities</option>
+                      <option>Badge</option>
+                    </select>
+                    <span class="limits-inline-label">issuing</span>
+                    <select class="limits-mini-select"><option>points</option></select>
+                    <span class="limits-inline-label">is</span>
+                    <input class="limits-mini-input" type="number" value="4" />
+                    <span class="limits-inline-label">per</span>
+                    <select class="limits-mini-select">
+                      <option>Lifetime</option><option>Daily</option><option>Weekly</option><option>Monthly</option>
+                    </select>
+                    <select class="limits-mini-select">
+                      <option>per member</option><option>global</option>
+                    </select>
+                    <div class="limits-actions-end">
+                      <button class="icon-btn-sm" title="Duplicate"><span class="material-symbols-outlined">content_copy</span></button>
+                      <button class="icon-btn-sm" title="Delete"><span class="material-symbols-outlined">delete</span></button>
+                    </div>
+                  </div>
+                  <button class="link-btn">Add reset period</button>
+                </div>
+
+                <div class="step-actions">
+                  <button class="btn btn-secondary" data-next-to="2">Back</button>
+                  <button class="btn btn-primary" data-next-to="4">Next</button>
+                  <button class="btn btn-secondary">Add another limit</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 4: Advanced settings -->
+            <div class="step-section" data-step="4" data-flow="activity" id="step-4">
+              <button class="step-header" data-step-toggle="4">
+                <span class="step-num">4</span>
+                <div class="step-body">
+                  <div class="step-title">Advanced settings <span class="optional">(Optional)</span></div>
+                  <div class="step-summary" id="step-4-summary">Custom fields off · Liability split off</div>
+                </div>
+                <span class="step-chev-wrap"><span class="material-symbols-outlined">chevron_right</span></span>
+              </button>
+
+              <div class="step-content">
+                <div class="optin-card">
+                  <div class="optin-text">
+                    <div class="optin-title">Custom fields</div>
+                    <div class="optin-desc">Attach extra metadata via Custom Field 1..N for downstream systems</div>
+                  </div>
+                  <label class="toggle">
+                    <input type="checkbox" id="custom-fields-toggle" />
+                    <span class="toggle-slider"></span>
+                  </label>
+                </div>
+                <div class="conditional-block is-hidden" id="custom-fields-block" style="margin-bottom:16px;">
+                  <div class="field-row"><span class="field-row-label">Custom Field 1</span><input class="field-input" placeholder="Value" /></div>
+                  <div class="field-row"><span class="field-row-label">Custom Field 2</span><input class="field-input" placeholder="Value" /></div>
+                  <button class="link-btn">Add custom field</button>
+                </div>
+
+                <div class="optin-card">
+                  <div class="optin-text">
+                    <div class="optin-title">Liability split</div>
+                    <div class="optin-desc">Allocate the cost of this promotion across business units</div>
+                  </div>
+                  <label class="toggle">
+                    <input type="checkbox" id="liability-toggle" />
+                    <span class="toggle-slider"></span>
+                  </label>
+                </div>
+                <div class="conditional-block is-hidden" id="liability-block" style="margin-bottom:16px;">
+                  <div class="panel" style="margin-bottom:0;">
+                    <div class="panel-title">Allocation</div>
+                    <div class="panel-helper">Split the liability across business units. Total must equal 100%.</div>
+                    <div class="limit-row">
+                      <span class="limit-label">Business Unit A</span>
+                      <div class="limit-input-with-suffix"><input type="number" value="60" min="0" max="100" /><span class="suffix">%</span></div>
+                    </div>
+                    <div class="limit-row">
+                      <span class="limit-label">Business Unit B</span>
+                      <div class="limit-input-with-suffix"><input type="number" value="40" min="0" max="100" /><span class="suffix">%</span></div>
+                    </div>
+                    <button class="link-btn">Add business unit</button>
+                  </div>
+                </div>
+
+                <div class="step-actions">
+                  <button class="btn btn-secondary" data-next-to="3">Back</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- ============================================================
+                 Broadcast flow — Steps 1..4
+                 (shown only when Promotion Type = Broadcast promotion)
+                 ============================================================ -->
+
+            <!-- Broadcast Step 1: Target members -->
+            <div class="step-section is-open" data-step="1" data-flow="broadcast" id="step-1-broadcast">
+              <button class="step-header" data-step-toggle="1">
+                <span class="step-num">1</span>
+                <div class="step-body">
+                  <div class="step-title">Target members</div>
+                  <div class="step-subtitle step-helper">Select the audience to broadcast this promotion to</div>
+                  <div class="step-summary">Target audience <span class="pill-inline" id="broadcast-audience-pill">All Members</span></div>
+                </div>
+                <span class="step-chev-wrap"><span class="material-symbols-outlined">chevron_right</span></span>
+              </button>
+
+              <div class="step-content">
+                <div class="panel">
+                  <div class="panel-title">Audience</div>
+                  <div class="panel-helper">Choose who receives this promotion. Member count updates from the selected audience.</div>
+
+                  <div class="radio-list" data-radio-group="broadcast-audience">
+                    <div class="radio-opt selected" data-value="all"><span class="radio-dot"></span><span>All Members <span style="color:var(--char-secondary);">(1,213,679 members)</span></span></div>
+                    <div class="radio-opt" data-value="audience-group"><span class="radio-dot"></span><span>Audience group</span></div>
+                    <div class="radio-opt" data-value="segment"><span class="radio-dot"></span><span>Segment</span></div>
+                    <div class="radio-opt" data-value="specific"><span class="radio-dot"></span><span>Specific members</span></div>
+                  </div>
+
+                  <div class="conditional-block is-hidden" id="broadcast-audience-group-block">
+                    <select class="field-select" style="max-width:320px; margin-top:16px;">
+                      <option>Premium Tier Members</option>
+                      <option>Engaged Users 30D</option>
+                      <option>Birthday Month</option>
+                      <option>Lapsed 60D</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="step-actions">
+                  <button class="btn btn-secondary" data-next-to="basic">Back</button>
+                  <button class="btn btn-primary" data-next-to="2">Next</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Broadcast Step 2: Brand actions and communication -->
+            <div class="step-section" data-step="2" data-flow="broadcast" id="step-2-broadcast">
+              <button class="step-header" data-step-toggle="2">
+                <span class="step-num">2</span>
+                <div class="step-body">
+                  <div class="step-title">Brand actions and communication</div>
+                  <div class="step-subtitle step-helper">Define what reward to push to the audience. Broadcast pushes unconditionally — no qualifying condition.</div>
+                  <div class="step-summary">Number of actions <span class="pill-inline">1 brand action</span></div>
+                </div>
+                <span class="step-chev-wrap"><span class="material-symbols-outlined">chevron_right</span></span>
+              </button>
+
+              <div class="step-content">
+                <div class="activity-block">
+                  <div class="brand-actions-block" style="margin-top: 0;">
+                    <div class="brand-actions-head">
+                      <div class="brand-actions-icon"><span class="material-symbols-outlined">redeem</span></div>
+                      <div class="brand-actions-title">Brand actions</div>
+                    </div>
+
+                    <div class="brand-action-list">
+                      <div class="brand-action-row">
+                        <div class="brand-action-icon"><span class="material-symbols-outlined">monetization_on</span></div>
+                        <div class="brand-action-info">
+                          <div class="brand-action-name">Issue currency</div>
+                          <div class="brand-action-meta">
+                            <span><span class="key">Name</span><span class="val">Points</span></span>
+                            <span class="sep">·</span>
+                            <span><span class="key">Mode</span><span class="val">Fixed amount</span></span>
+                            <span class="sep">·</span>
+                            <span><span class="key">Amount</span><span class="val">500 Points</span></span>
+                            <span class="sep">·</span>
+                            <span><span class="key">Expiry</span><span class="val">Never expires</span></span>
+                          </div>
+                        </div>
+                        <div class="activity-actions">
+                          <button class="icon-btn-sm" title="Edit"><span class="material-symbols-outlined">edit</span></button>
+                          <button class="icon-btn-sm" title="Delete"><span class="material-symbols-outlined">delete</span></button>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div style="position:relative; display:inline-block;">
+                      <button class="link-btn" id="add-broadcast-action-btn">
+                        <span class="material-symbols-outlined">add</span>
+                        Add action
+                      </button>
+                      <div class="brand-action-menu is-hidden" id="broadcast-action-menu">
+                        <button class="brand-menu-item"><span class="material-symbols-outlined">monetization_on</span>Issue currency</button>
+                        <button class="brand-menu-item is-disabled">
+                          <span class="material-symbols-outlined">forum</span>Communication
+                          <span class="coming-soon">Coming soon</span>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="step-actions">
+                  <button class="btn btn-secondary" data-next-to="1">Back</button>
+                  <button class="btn btn-primary" data-next-to="3">Next</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Broadcast Step 3: Schedule -->
+            <div class="step-section" data-step="3" data-flow="broadcast" id="step-3-broadcast">
+              <button class="step-header" data-step-toggle="3">
+                <span class="step-num">3</span>
+                <div class="step-body">
+                  <div class="step-title">Schedule</div>
+                  <div class="step-subtitle step-helper">When and how often this broadcast runs</div>
+                  <div class="step-summary">Trigger <span class="pill-inline" id="broadcast-schedule-pill">Immediately · Daily · per-member limit 1</span></div>
+                </div>
+                <span class="step-chev-wrap"><span class="material-symbols-outlined">chevron_right</span></span>
+              </button>
+
+              <div class="step-content">
+                <div class="panel">
+                  <div class="panel-title">Trigger</div>
+                  <div class="panel-helper">When this broadcast should start</div>
+                  <div class="radio-list" data-radio-group="broadcast-trigger">
+                    <div class="radio-opt selected" data-value="immediately"><span class="radio-dot"></span><span>Immediately after approval</span></div>
+                    <div class="radio-opt" data-value="scheduled"><span class="radio-dot"></span><span>Specific date &amp; time</span></div>
+                  </div>
+                  <div class="conditional-block is-hidden" id="broadcast-scheduled-block">
+                    <div class="duration-wrap" style="max-width:320px; margin-top:16px;">
+                      <input class="duration-input" value="23 May 2026 | 09:00" />
+                      <span class="duration-icon"><span class="material-symbols-outlined">calendar_today</span></span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="panel">
+                  <div class="panel-title">Frequency</div>
+                  <div class="panel-helper">How often this broadcast runs. <strong>Once</strong> is unavailable for broadcast — use Daily + per-member limit = 1 for a one-shot effect.</div>
+                  <div class="radio-list row" data-radio-group="broadcast-frequency">
+                    <div class="radio-opt is-disabled" data-value="once"><span class="radio-dot"></span><span>Once <span class="disabled-tag">(disabled)</span></span></div>
+                    <div class="radio-opt selected" data-value="daily"><span class="radio-dot"></span><span>Daily</span></div>
+                    <div class="radio-opt" data-value="weekly"><span class="radio-dot"></span><span>Weekly</span></div>
+                    <div class="radio-opt" data-value="monthly"><span class="radio-dot"></span><span>Monthly</span></div>
+                  </div>
+
+                  <div class="conditional-block is-hidden" id="broadcast-weekday-block">
+                    <div class="field-row" style="margin-top: 8px;">
+                      <span class="field-row-label">Start day</span>
+                      <select class="field-select" style="max-width: 240px;">
+                        <option>Monday</option><option>Tuesday</option><option>Wednesday</option>
+                        <option>Thursday</option><option>Friday</option><option>Saturday</option><option>Sunday</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="limit-row" style="margin-top:16px;">
+                    <span class="limit-label">Per-member limit</span>
+                    <div class="limit-input-with-suffix">
+                      <input type="number" value="1" min="1" id="broadcast-perlimit" />
+                      <span class="suffix">time(s)</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="step-actions">
+                  <button class="btn btn-secondary" data-next-to="2">Back</button>
+                  <button class="btn btn-primary" data-next-to="4">Next</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Broadcast Step 4: Advanced settings -->
+            <div class="step-section" data-step="4" data-flow="broadcast" id="step-4-broadcast">
+              <button class="step-header" data-step-toggle="4">
+                <span class="step-num">4</span>
+                <div class="step-body">
+                  <div class="step-title">Advanced settings <span class="optional">(Optional)</span></div>
+                  <div class="step-summary" id="step-4-broadcast-summary">Till default · Custom fields off · Liability split default (100% program)</div>
+                </div>
+                <span class="step-chev-wrap"><span class="material-symbols-outlined">chevron_right</span></span>
+              </button>
+
+              <div class="step-content">
+                <div class="panel">
+                  <div class="panel-title">Till</div>
+                  <div class="panel-helper">Restrict the broadcast to specific till codes (stores)</div>
+                  <div class="radio-list" data-radio-group="broadcast-till-mode">
+                    <div class="radio-opt selected" data-value="select"><span class="radio-dot"></span><span>Select till code</span></div>
+                    <div class="radio-opt" data-value="enter"><span class="radio-dot"></span><span>Enter till code</span></div>
+                  </div>
+                  <select class="field-select" id="broadcast-till-select" style="max-width:360px; margin-top:16px;">
+                    <option>All tills</option>
+                    <option>DLF Mall of India (Noida) 2</option>
+                    <option>Phoenix Marketcity, Bangalore</option>
+                    <option>Forum Mall, Bangalore</option>
+                  </select>
+                  <input class="field-input is-hidden" id="broadcast-till-input" placeholder="Enter till code" style="max-width:360px; margin-top:16px;" />
+                </div>
+
+                <div class="optin-card">
+                  <div class="optin-text">
+                    <div class="optin-title">Custom fields</div>
+                    <div class="optin-desc">Attach extra metadata via Custom Field 1..N for downstream systems</div>
+                  </div>
+                  <label class="toggle">
+                    <input type="checkbox" id="broadcast-custom-fields-toggle" />
+                    <span class="toggle-slider"></span>
+                  </label>
+                </div>
+                <div class="conditional-block is-hidden" id="broadcast-custom-fields-block" style="margin-bottom:16px;">
+                  <div class="field-row"><span class="field-row-label">Custom Field 1</span><input class="field-input" placeholder="Value" /></div>
+                  <div class="field-row"><span class="field-row-label">Custom Field 2</span><input class="field-input" placeholder="Value" /></div>
+                  <button class="link-btn">Add custom field</button>
+                </div>
+
+                <div class="optin-card">
+                  <div class="optin-text">
+                    <div class="optin-title">Liability split</div>
+                    <div class="optin-desc">Defaults to 100% to the chosen program. Change to split across business units.</div>
+                  </div>
+                  <label class="toggle">
+                    <input type="checkbox" id="broadcast-liability-toggle" />
+                    <span class="toggle-slider"></span>
+                  </label>
+                </div>
+                <div class="conditional-block is-hidden" id="broadcast-liability-block" style="margin-bottom:16px;">
+                  <div class="panel" style="margin-bottom:0;">
+                    <div class="panel-title">Allocation</div>
+                    <div class="panel-helper">Split the liability across business units. Total must equal 100%.</div>
+                    <div class="limit-row">
+                      <span class="limit-label">Stage NASCAR LoyaltyDefaultProgram</span>
+                      <div class="limit-input-with-suffix"><input type="number" value="100" min="0" max="100" /><span class="suffix">%</span></div>
+                    </div>
+                    <button class="link-btn">Add business unit</button>
+                  </div>
+                </div>
+
+                <div class="step-actions">
+                  <button class="btn btn-secondary" data-next-to="3">Back</button>
+                </div>
+              </div>
+            </div>
+
+          </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Canvas controls (zoom / recenter) -->
+      <div class="canvas-controls" id="canvas-controls">
+        <button class="canvas-ctrl" id="zoom-out-btn" title="Zoom out">
+          <span class="material-symbols-outlined">remove</span>
+        </button>
+        <span class="canvas-zoom-level" id="canvas-zoom-level">100%</span>
+        <button class="canvas-ctrl" id="zoom-in-btn" title="Zoom in">
+          <span class="material-symbols-outlined">add</span>
+        </button>
+        <div class="canvas-ctrl-divider"></div>
+        <button class="canvas-ctrl" id="recenter-btn" title="Recenter canvas">
+          <span class="material-symbols-outlined">center_focus_strong</span>
+        </button>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  const NEXT_LABELS = { 'basic': 'Members to be enroled', 1: 'Activities to be rewarded', 2: 'Define limits', 3: 'Advanced settings', 4: 'Review' };
+  const CRITERIA_LABELS = { specific: 'Specific members', loyal: 'Loyal members', 'non-loyal': 'Non-loyal members', all: 'All members' };
+  const state = { openStep: 1, enrolCriteria: 'specific', enrolActivityType: 'single', rewardActivityType_1: 'single', promotionType: 'activity', optIn: false, trackingOpen: false, qualifyOpen: false };
+
+  const basicInfo = document.getElementById('basic-info');
+  const basicActions = document.getElementById('basic-actions');
+  const editBasicInfoBtn = document.getElementById('edit-basic-info');
+  const trackingToggle = document.getElementById('tracking-toggle');
+  const trackingContent = document.getElementById('tracking-content');
+  const criteriaNote = document.getElementById('criteria-note');
+  const criteriaNoteMsg = document.getElementById('criteria-note-msg');
+  const specificBlock = document.getElementById('specific-block');
+  const commBlock = document.getElementById('comm-block');
+  const limitsBlock = document.getElementById('limits-block');
+  const optinCard = document.getElementById('optin-card');
+  const optinToggle = document.getElementById('optin-toggle');
+  const qualifyBlock = document.getElementById('qualify-block');
+  const addQualifyBtn = document.getElementById('add-qualify-btn');
+
+  function openStep(target) {
+    state.openStep = target;
+    if (target === 'basic') {
+      basicInfo.classList.remove('is-collapsed');
+      basicActions.classList.remove('hide');
+    } else {
+      basicInfo.classList.add('is-collapsed');
+      basicActions.classList.add('hide');
+    }
+    document.querySelectorAll('.step-section').forEach(section => {
+      const s = parseInt(section.getAttribute('data-step'), 10);
+      if (s === target) section.classList.add('is-open'); else section.classList.remove('is-open');
+    });
+    const headerEl = target === 'basic' ? document.querySelector('.draft-head') : document.querySelector('.step-section[data-step="' + target + '"]');
+    if (headerEl) headerEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function applyEnrolCriteriaUI() {
+    const c = state.enrolCriteria;
+    const pill = document.getElementById('step-1-summary-pill');
+    if (pill) pill.textContent = CRITERIA_LABELS[c];
+    if (c === 'specific') {
+      criteriaNote.classList.add('is-hidden');
+      specificBlock.classList.remove('is-hidden');
+      commBlock.classList.remove('is-hidden');
+      limitsBlock.classList.remove('is-hidden');
+      optinCard.classList.remove('is-disabled');
+      optinToggle.disabled = false;
+    } else if (c === 'loyal') {
+      criteriaNote.classList.add('is-hidden');
+      specificBlock.classList.add('is-hidden');
+      commBlock.classList.add('is-hidden');
+      limitsBlock.classList.add('is-hidden');
+      optinCard.classList.remove('is-disabled');
+      optinToggle.disabled = false;
+    } else if (c === 'non-loyal') {
+      criteriaNote.classList.remove('is-hidden');
+      criteriaNoteMsg.textContent = "Opt-in criteria, milestone, streak and some brand actions are not supported.";
+      specificBlock.classList.add('is-hidden');
+      commBlock.classList.add('is-hidden');
+      limitsBlock.classList.add('is-hidden');
+      optinCard.classList.add('is-disabled');
+      optinToggle.disabled = true;
+      optinToggle.checked = false;
+    } else if (c === 'all') {
+      criteriaNote.classList.remove('is-hidden');
+      criteriaNoteMsg.textContent = "Opt-in criteria, milestone, streak and some brand actions are not supported for non-loyal members.";
+      specificBlock.classList.add('is-hidden');
+      commBlock.classList.add('is-hidden');
+      limitsBlock.classList.add('is-hidden');
+      optinCard.classList.remove('is-disabled');
+      optinToggle.disabled = false;
+    }
+  }
+
+  document.querySelectorAll('[data-step-toggle]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const s = parseInt(btn.getAttribute('data-step-toggle'), 10);
+      openStep(state.openStep === s ? null : s);
+    });
+  });
+  if (editBasicInfoBtn) editBasicInfoBtn.addEventListener('click', e => { e.stopPropagation(); openStep('basic'); });
+
+  document.querySelectorAll('[data-next-to]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = btn.getAttribute('data-next-to');
+      const t = target === 'basic' ? 'basic' : parseInt(target, 10);
+      openStep(t);
+    });
+  });
+
+  // ---------- Broadcast-specific UI helpers ----------
+  const draftCard = document.getElementById('draft-card');
+  const metaTypeVal = document.getElementById('meta-type-val');
+  const broadcastAudienceGroupBlock = document.getElementById('broadcast-audience-group-block');
+  const broadcastAudiencePill = document.getElementById('broadcast-audience-pill');
+  const broadcastScheduledBlock = document.getElementById('broadcast-scheduled-block');
+  const broadcastWeekdayBlock = document.getElementById('broadcast-weekday-block');
+  const broadcastTillSelect = document.getElementById('broadcast-till-select');
+  const broadcastTillInput = document.getElementById('broadcast-till-input');
+  const broadcastSchedulePill = document.getElementById('broadcast-schedule-pill');
+  const broadcastPerLimitInput = document.getElementById('broadcast-perlimit');
+
+  function setFlow(flow) {
+    state.flow = flow;
+    draftCard.setAttribute('data-flow', flow);
+    if (metaTypeVal) metaTypeVal.textContent = flow === 'broadcast' ? 'Broadcast promotion' : 'Activity based promotion';
+  }
+
+  function updateBroadcastSchedulePill() {
+    if (!broadcastSchedulePill) return;
+    const trigger = state.broadcastTrigger === 'scheduled' ? 'Scheduled' : 'Immediately';
+    const freq = ({ daily: 'Daily', weekly: 'Weekly', monthly: 'Monthly' })[state.broadcastFreq] || 'Daily';
+    const lim = (broadcastPerLimitInput && broadcastPerLimitInput.value) || '1';
+    broadcastSchedulePill.textContent = trigger + ' · ' + freq + ' · per-member limit ' + lim;
+  }
+
+  // Default broadcast state values
+  state.flow = 'activity';
+  state.broadcastAudience = 'all';
+  state.broadcastTrigger = 'immediately';
+  state.broadcastFreq = 'daily';
+  state.broadcastTillMode = 'select';
+
+  document.querySelectorAll('[data-radio-group]').forEach(group => {
+    const groupName = group.getAttribute('data-radio-group');
+    group.querySelectorAll('.radio-opt').forEach(opt => {
+      opt.addEventListener('click', () => {
+        // Skip disabled radios (e.g. broadcast frequency "Once")
+        if (opt.classList.contains('is-disabled')) return;
+        group.querySelectorAll('.radio-opt').forEach(o => o.classList.remove('selected'));
+        opt.classList.add('selected');
+        const value = opt.getAttribute('data-value');
+
+        if (groupName === 'enrol-criteria') {
+          state.enrolCriteria = value;
+          applyEnrolCriteriaUI();
+        } else if (groupName === 'broadcast-audience') {
+          state.broadcastAudience = value;
+          const labels = { all: 'All Members', 'audience-group': 'Audience group', segment: 'Segment', specific: 'Specific members' };
+          if (broadcastAudiencePill) broadcastAudiencePill.textContent = labels[value] || value;
+          if (broadcastAudienceGroupBlock) broadcastAudienceGroupBlock.classList.toggle('is-hidden', value !== 'audience-group');
+        } else if (groupName === 'broadcast-trigger') {
+          state.broadcastTrigger = value;
+          if (broadcastScheduledBlock) broadcastScheduledBlock.classList.toggle('is-hidden', value !== 'scheduled');
+          updateBroadcastSchedulePill();
+        } else if (groupName === 'broadcast-frequency') {
+          state.broadcastFreq = value;
+          if (broadcastWeekdayBlock) broadcastWeekdayBlock.classList.toggle('is-hidden', value !== 'weekly');
+          updateBroadcastSchedulePill();
+        } else if (groupName === 'broadcast-till-mode') {
+          state.broadcastTillMode = value;
+          if (broadcastTillSelect) broadcastTillSelect.classList.toggle('is-hidden', value !== 'select');
+          if (broadcastTillInput) broadcastTillInput.classList.toggle('is-hidden', value !== 'enter');
+        }
+      });
+    });
+  });
+
+  if (broadcastPerLimitInput) broadcastPerLimitInput.addEventListener('input', updateBroadcastSchedulePill);
+
+  document.querySelectorAll('[data-promotype]').forEach(card => {
+    card.addEventListener('click', () => {
+      document.querySelectorAll('[data-promotype]').forEach(c => c.classList.remove('selected'));
+      card.classList.add('selected');
+      const flow = card.getAttribute('data-promotype') === 'broadcast' ? 'broadcast' : 'activity';
+      setFlow(flow);
+      // Reset to step 1 in the new flow so the user sees the right starting point
+      if (state.openStep !== 'basic') openStep(1);
+    });
+  });
+
+  if (trackingToggle) {
+    trackingToggle.addEventListener('click', () => {
+      state.trackingOpen = !state.trackingOpen;
+      trackingContent.classList.toggle('is-hidden', !state.trackingOpen);
+      trackingToggle.classList.toggle('is-open', state.trackingOpen);
+    });
+  }
+
+  if (addQualifyBtn && qualifyBlock) {
+    addQualifyBtn.addEventListener('click', () => {
+      state.qualifyOpen = !state.qualifyOpen;
+      qualifyBlock.classList.toggle('is-hidden', !state.qualifyOpen);
+    });
+  }
+
+  function bindToggleBlock(toggleId, blockId) {
+    const t = document.getElementById(toggleId);
+    const b = document.getElementById(blockId);
+    if (!t || !b) return;
+    t.addEventListener('change', () => b.classList.toggle('is-hidden', !t.checked));
+  }
+  bindToggleBlock('custom-fields-toggle', 'custom-fields-block');
+  bindToggleBlock('liability-toggle', 'liability-block');
+  bindToggleBlock('broadcast-custom-fields-toggle', 'broadcast-custom-fields-block');
+  bindToggleBlock('broadcast-liability-toggle', 'broadcast-liability-block');
+
+  function bindPicker(btnId, menuId) {
+    const btn = document.getElementById(btnId);
+    const menu = document.getElementById(menuId);
+    if (!btn || !menu) return;
+    btn.addEventListener('click', (e) => { e.stopPropagation(); menu.classList.toggle('is-hidden'); });
+    document.addEventListener('click', (e) => { if (!menu.contains(e.target) && e.target !== btn) menu.classList.add('is-hidden'); });
+  }
+  bindPicker('add-brand-action-btn', 'brand-action-menu');
+  bindPicker('add-broadcast-action-btn', 'broadcast-action-menu');
+
+  // Broadcast Step 4 summary
+  function updateBroadcastStep4Summary() {
+    const cf = document.getElementById('broadcast-custom-fields-toggle');
+    const ls = document.getElementById('broadcast-liability-toggle');
+    const sum = document.getElementById('step-4-broadcast-summary');
+    if (!sum) return;
+    const tillLabel = state.broadcastTillMode === 'enter' ? 'custom' : 'default';
+    sum.textContent = 'Till ' + tillLabel + ' · Custom fields ' + (cf && cf.checked ? 'on' : 'off') + ' · Liability split ' + (ls && ls.checked ? 'on' : 'default (100% program)');
+  }
+  ['broadcast-custom-fields-toggle', 'broadcast-liability-toggle'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener('change', updateBroadcastStep4Summary);
+  });
+
+  function updateStep4Summary() {
+    const cf = document.getElementById('custom-fields-toggle');
+    const ls = document.getElementById('liability-toggle');
+    const sum = document.getElementById('step-4-summary');
+    if (!sum) return;
+    sum.textContent = 'Custom fields ' + (cf && cf.checked ? 'on' : 'off') + ' · Liability split ' + (ls && ls.checked ? 'on' : 'off');
+  }
+  ['custom-fields-toggle', 'liability-toggle'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener('change', updateStep4Summary);
+  });
+
+  document.querySelectorAll('.promo-row').forEach(row => {
+    const check = row.querySelector('.promo-check');
+    if (!check) return;
+    check.addEventListener('click', e => {
+      e.stopPropagation();
+      row.classList.toggle('checked');
+      check.innerHTML = row.classList.contains('checked') ? '<span class="material-symbols-outlined">check</span>' : '';
+    });
+  });
+
+  function bindCounter(inputId, counterId) {
+    const input = document.getElementById(inputId);
+    const counter = document.getElementById(counterId);
+    if (!input || !counter) return;
+    const max = input.getAttribute('maxlength') || 0;
+    const update = () => counter.textContent = (input.value.length) + '/' + max;
+    input.addEventListener('input', update);
+    update();
+  }
+  bindCounter('promo-name-input', 'promo-name-counter');
+  bindCounter('promo-desc-input', 'promo-desc-counter');
+  bindCounter('promo-ext-input', 'promo-ext-counter');
+
+  const promoNameInput = document.getElementById('promo-name-input');
+  const draftNameText = document.getElementById('draft-name-text');
+  if (promoNameInput && draftNameText) {
+    promoNameInput.addEventListener('input', () => draftNameText.textContent = promoNameInput.value || 'Untitled promotion');
+  }
+
+  // Research toggle (purely visual collapse target)
+  const researchToggle = document.getElementById('research-toggle');
+  if (researchToggle) {
+    researchToggle.addEventListener('click', () => researchToggle.classList.toggle('is-open'));
+  }
+
+  // ---------- Multi-promotion view (grid <-> detail) ----------
+  const promoGrid = document.getElementById('promo-grid');
+  const promoDetail = document.getElementById('promo-detail');
+  const promoNameInputEl = document.getElementById('promo-name-input');
+  const draftNameTextEl = document.getElementById('draft-name-text');
+  const draftBackBtn = document.getElementById('draft-back');
+  const canvasScrollEl = document.querySelector('.canvas-scroll');
+
+  function showGridView() {
+    if (promoGrid) promoGrid.classList.remove('hide');
+    if (promoDetail) promoDetail.classList.add('hide');
+    if (canvasScrollEl) canvasScrollEl.scrollTo({ top: 0, behavior: 'auto' });
+  }
+
+  function showDetailView() {
+    if (promoGrid) promoGrid.classList.add('hide');
+    if (promoDetail) promoDetail.classList.remove('hide');
+    if (canvasScrollEl) canvasScrollEl.scrollTo({ top: 0, behavior: 'auto' });
+  }
+
+  document.querySelectorAll('.promo-card').forEach(card => {
+    card.addEventListener('click', () => {
+      const name = card.getAttribute('data-promo-name') || 'Untitled promotion';
+      const type = card.getAttribute('data-promo-type') === 'broadcast' ? 'broadcast' : 'activity';
+      if (promoNameInputEl) {
+        promoNameInputEl.value = name;
+        promoNameInputEl.dispatchEvent(new Event('input', { bubbles: true }));
+      }
+      if (draftNameTextEl) draftNameTextEl.textContent = name;
+      // Sync the promotion type so the existing editing experience opens in the right flow
+      const typeCard = document.querySelector('[data-promotype="' + type + '"]');
+      if (typeCard) typeCard.click();
+      // Reset to first step like the existing flow
+      openStep(1);
+      showDetailView();
+    });
+  });
+
+  if (draftBackBtn) {
+    draftBackBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      showGridView();
+    });
+  }
+
+  // ---------- Canvas zoom / recenter controls ----------
+  const canvasInner = document.querySelector('.canvas-inner');
+  const zoomInBtn = document.getElementById('zoom-in-btn');
+  const zoomOutBtn = document.getElementById('zoom-out-btn');
+  const recenterBtn = document.getElementById('recenter-btn');
+  const zoomLevelEl = document.getElementById('canvas-zoom-level');
+  const ZOOM_MIN = 0.5;
+  const ZOOM_MAX = 2.0;
+  const ZOOM_STEP = 0.1;
+  const ZOOM_DEFAULT = 0.9;
+  let zoomLevel = ZOOM_DEFAULT;
+
+  function applyZoom() {
+    if (canvasInner) canvasInner.style.transform = 'scale(' + zoomLevel + ')';
+    if (zoomLevelEl) zoomLevelEl.textContent = Math.round(zoomLevel * 100) + '%';
+    if (zoomInBtn) zoomInBtn.disabled = zoomLevel >= ZOOM_MAX - 0.0001;
+    if (zoomOutBtn) zoomOutBtn.disabled = zoomLevel <= ZOOM_MIN + 0.0001;
+  }
+
+  if (zoomInBtn) zoomInBtn.addEventListener('click', () => {
+    zoomLevel = Math.min(ZOOM_MAX, Math.round((zoomLevel + ZOOM_STEP) * 100) / 100);
+    applyZoom();
+  });
+  if (zoomOutBtn) zoomOutBtn.addEventListener('click', () => {
+    zoomLevel = Math.max(ZOOM_MIN, Math.round((zoomLevel - ZOOM_STEP) * 100) / 100);
+    applyZoom();
+  });
+  if (recenterBtn) recenterBtn.addEventListener('click', () => {
+    zoomLevel = ZOOM_DEFAULT;
+    applyZoom();
+    if (canvasScrollEl) canvasScrollEl.scrollTo({ top: 0, left: 0, behavior: 'smooth' });
+  });
+  applyZoom();
+
+  applyEnrolCriteriaUI();
+  openStep(state.openStep);
+})();
+</script>
+</body>
+</html>
